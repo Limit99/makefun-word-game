@@ -1,0 +1,93 @@
+/* CHAINSMITH — a warm forge: dark iron, amber fire, gold for the rare letters. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #171310 radial-gradient(900px 500px at 50% -10%, #3a2415 0%, #171310 60%);
+  color: #f3e9d7;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 960px; margin: 0 auto; padding: 28px 24px 40px; }
+.hidden { display: none !important; }
+.screen { animation: fadein .25s ease; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- shared ---- */
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 84px; line-height: .95;
+  margin: 6px 0 10px; letter-spacing: 4px; color: #f5b942; text-shadow: 0 4px 0 #7a4a12, 0 8px 24px rgba(0,0,0,.6); }
+h1 span { color: #e2703a; }
+h2 { font-family: Georgia, serif; font-size: 34px; margin: 0; color: #f5b942; }
+h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 2px; color: #b9a586; margin: 26px 0 10px; }
+.eyebrow { font-size: 13px; letter-spacing: 4px; color: #c98f3d; margin: 0; text-transform: uppercase; }
+.tagline { font-size: 21px; color: #e8dcc4; margin: 0 0 22px; }
+.tagline strong, .gold-text { color: #f5b942; }
+.best { color: #b9a586; font-size: 15px; margin-top: 16px; }
+.big-btn {
+  background: linear-gradient(#f7c65c, #e2703a); color: #241503; border: none; border-radius: 10px;
+  font-size: 20px; font-weight: 800; letter-spacing: 1px; padding: 14px 34px; cursor: pointer;
+  box-shadow: 0 4px 0 #7a4a12, 0 8px 18px rgba(0,0,0,.45);
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a4a12; }
+.ghost-btn { background: none; border: 1px solid #6b5a44; color: #cbb894;
+  border-radius: 10px; font-size: 15px; padding: 10px 20px; margin-left: 12px; cursor: pointer; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- title ---- */
+#screen-title { text-align: center; }
+.howto { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 14px; text-align: left; margin-bottom: 26px; }
+.howto-block { background: rgba(255,255,255,.06); border: 1px solid #4a3823; border-radius: 12px; padding: 16px 18px; }
+.howto-block h2 { font-size: 17px; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 8px; }
+.howto-block p, .howto-block li { font-size: 15.5px; line-height: 1.5; color: #e8dcc4; margin: 0; }
+.howto-block ol { margin: 0; padding-left: 20px; }
+.howto-block li { margin-bottom: 4px; }
+
+/* ---- play ---- */
+.play-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.hint { color: #cbb894; font-size: 15px; margin: 4px 0 0; }
+.score-box { text-align: right; }
+.score { display: block; font-family: Georgia, serif; font-size: 46px; line-height: 1; color: #f5b942; }
+.round-score { font-size: 13px; color: #b9a586; }
+.current-label { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #c98f3d; margin: 26px 0 10px; }
+.word-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; min-height: 84px; }
+.tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 76px; border-radius: 10px; font-family: Georgia, serif; font-weight: 700;
+  background: linear-gradient(#3d3a35, #26221f); border: 1px solid #6b5a44; border-bottom: 4px solid #14100d;
+  color: #f3e9d7; font-size: 44px;
+}
+.tile-small { width: 30px; height: 36px; font-size: 20px; border-radius: 6px; border-bottom-width: 2px; }
+.tile-gold { background: linear-gradient(#f7c65c, #c98f3d); color: #241503; border-color: #8a5f14; }
+.input-row { display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; }
+#guess-input {
+  width: 340px; padding: 13px 16px; font-size: 22px; letter-spacing: 4px; text-transform: uppercase;
+  background: #0f0c0a; color: #f5b942; border: 2px solid #6b5a44; border-radius: 10px; outline: none;
+  font-family: Georgia, serif; font-weight: 700; text-align: center;
+}
+#guess-input:focus { border-color: #f5b942; }
+.feedback { min-height: 26px; font-size: 17px; text-align: center; margin: 6px 0 18px; }
+.feedback-good { color: #7ddba4; }
+.feedback-gold { color: #f5b942; font-weight: 700; }
+.feedback-bad { color: #ff8a7a; }
+.feedback-hint { color: #b9a586; }
+.progress-row { display: flex; align-items: center; gap: 14px; font-size: 14px; color: #cbb894; margin-bottom: 14px; }
+.progress-bar { flex: 1; height: 10px; background: #2c241c; border-radius: 6px; overflow: hidden; }
+#progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e2703a, #f5b942); transition: width .2s; }
+.strikes { display: flex; gap: 6px; }
+.strike { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+  border-radius: 50%; border: 2px solid #e2703a; color: #e2703a; font-size: 12px; font-weight: 800; }
+.strike-spent { background: #e2703a; color: #241503; }
+.chain-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.045); border: 1px solid #4a3823; border-radius: 12px; padding: 14px; min-height: 64px; }
+.chain-empty { color: #8a7a5f; font-size: 15px; }
+.chain-arrow { color: #c98f3d; font-weight: 800; font-size: 18px; }
+.chain-word { display: inline-flex; gap: 2px; }
+.chain-big { padding: 18px; }
+.foot-note { text-align: center; color: #8a7a5f; font-size: 13.5px; margin: 16px 0 0; }
+
+/* ---- round end / final ---- */
+#screen-round-end, #screen-final { text-align: center; }
+#end-heading { font-size: 52px; }
+.end-score { font-size: 20px; color: #e8dcc4; margin: 20px 0 26px; }
+.final-score { font-family: Georgia, serif; font-size: 72px; color: #f5b942; margin: 8px 0 4px; }
+#screen-round-end .chain-strip, #screen-final .chain-strip { margin: 18px 0 6px; }

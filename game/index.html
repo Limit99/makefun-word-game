@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINSMITH — Forge a Chain of Words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <!-- Title: the name, the twist, the rules and the controls, all on one screen. -->
+  <section id="screen-title" class="screen">
+    <p class="eyebrow">A WORD GAME ABOUT FORGING CHAINS</p>
+    <h1>CHAIN<span>SMITH</span></h1>
+    <p class="tagline">Forge a chain of words — change <strong>one letter</strong> at a time.</p>
+    <div class="howto">
+      <div class="howto-block">
+        <h2>The twist</h2>
+        <p>Every new word must be <strong>exactly one letter away</strong> from the last: add one
+        letter, remove one letter, or swap one letter. LIGHT → RIGHT → BRIGHT → FRIGHT.
+        Grow the word, shrink it, bend it — the chain is your score.</p>
+      </div>
+      <div class="howto-block">
+        <h2>The rules</h2>
+        <ol>
+          <li>Forge <strong>10 links</strong> to complete a forge (+50 bonus).</li>
+          <li>Three wrong guesses <strong>break the chain</strong> — a strike each.</li>
+          <li>Letters <strong class="gold-text">J Q X Z</strong> are golden: a link with one pays <strong>double</strong>.</li>
+          <li>Three forges per game: LIGHT, STONE, then PLANT.</li>
+        </ol>
+      </div>
+      <div class="howto-block">
+        <h2>Controls</h2>
+        <p>Type a word and press <strong>Enter</strong> or click <strong>FORGE</strong>.
+        Keyboard and mouse only — no timer, no network, no account.</p>
+      </div>
+    </div>
+    <button id="start-btn" class="big-btn">Start forging</button>
+    <p id="best-score" class="best">Your first forge awaits.</p>
+  </section>
+
+  <!-- Play: current word, input, feedback, chain, strikes and score. -->
+  <section id="screen-play" class="screen hidden">
+    <header class="play-head">
+      <div>
+        <h2 id="round-title">Forge 1 — LIGHT</h2>
+        <p id="round-hint" class="hint"></p>
+      </div>
+      <div class="score-box">
+        <span id="score-value" class="score">0</span>
+        <span id="round-score" class="round-score">Round 0 pts</span>
+      </div>
+    </header>
+    <p id="current-label" class="current-label">Forge from LIGHT</p>
+    <div id="current-word" class="word-row" aria-label="Current word"></div>
+    <div class="input-row">
+      <input id="guess-input" type="text" maxlength="8" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="Type the next word…" aria-label="Next word">
+      <button id="forge-btn" class="big-btn">FORGE</button>
+    </div>
+    <p id="feedback" class="feedback feedback-hint">Forge the first link.</p>
+    <div class="progress-row">
+      <span id="links-progress">Links 0 / 10</span>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <span id="strikes" class="strikes" aria-label="Strikes"></span>
+    </div>
+    <div id="chain-strip" class="chain-strip"></div>
+    <p class="foot-note">One letter away: add, remove or swap a single letter. Golden J Q X Z pay double.</p>
+  </section>
+
+  <!-- Round end: the whole chain and the round score. -->
+  <section id="screen-round-end" class="screen hidden">
+    <h2 id="end-heading">FORGE COMPLETE!</h2>
+    <p id="end-sub" class="tagline"></p>
+    <div id="end-chain" class="chain-strip chain-big"></div>
+    <p id="end-score" class="end-score"></p>
+    <button id="next-btn" class="big-btn">Next forge →</button>
+    <button id="title-btn" class="ghost-btn">Back to title</button>
+  </section>
+
+  <!-- Game end: total score, best chain, play again. -->
+  <section id="screen-final" class="screen hidden">
+    <p class="eyebrow">THE FORGE COOLS</p>
+    <h2>Final tally</h2>
+    <p id="final-score" class="final-score">0 pts</p>
+    <p id="final-best" class="best"></p>
+    <h3>Your longest chain</h3>
+    <div id="final-chain" class="chain-strip chain-big"></div>
+    <button id="again-btn" class="big-btn">Forge again</button>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
